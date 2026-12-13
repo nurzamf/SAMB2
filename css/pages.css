@@ -1,0 +1,576 @@
+/* ==========================================================================
+   SAMB Corporate Website — Inner Pages Stylesheet
+   Inherits design tokens from style.css without redesigning global identity.
+   ========================================================================== */
+
+.page-banner {
+  position: relative;
+  background: linear-gradient(125deg, #051324 0%, #0A2E5C 65%, #004E9A 100%);
+  color: var(--samb-white);
+  padding: 84px 0 48px;
+  overflow: hidden;
+}
+
+.page-banner::after {
+  content: "";
+  position: absolute;
+  right: -80px;
+  top: -80px;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.14) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.breadcrumb-nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.72);
+  margin-bottom: 14px;
+}
+
+.breadcrumb-nav a:hover {
+  color: var(--samb-white);
+  text-decoration: underline;
+}
+
+.breadcrumb-sep {
+  opacity: 0.5;
+}
+
+.page-banner-title {
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.18;
+  color: var(--samb-white);
+  margin-bottom: 10px;
+}
+
+.page-banner-subtitle {
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.85);
+  max-width: 680px;
+}
+
+/* Inner Page Main Content */
+.page-main {
+  padding: 56px 0 84px;
+  background: var(--samb-white);
+}
+
+.page-main--tinted {
+  background: var(--samb-surface);
+}
+
+.page-layout-2col {
+  display: grid;
+  grid-template-columns: 1.65fr 0.85fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.content-card {
+  background: var(--samb-white);
+  border: 1px solid var(--samb-border);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+}
+
+.content-card + .content-card {
+  margin-top: 24px;
+}
+
+.content-card h2 {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--samb-ink);
+  margin-bottom: 14px;
+}
+
+.content-card h3 {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--samb-ink);
+  margin: 22px 0 10px;
+}
+
+.content-card p {
+  font-size: 15px;
+  line-height: 1.72;
+  color: var(--samb-text);
+  margin-bottom: 14px;
+}
+
+.content-card p:last-child {
+  margin-bottom: 0;
+}
+
+.content-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 14px 0 18px;
+}
+
+.content-list li {
+  position: relative;
+  padding-left: 20px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--samb-text);
+}
+
+.content-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--samb-blue);
+}
+
+/* Sidebar */
+.sidebar-card {
+  background: var(--samb-surface);
+  border: 1px solid var(--samb-border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+}
+
+.sidebar-card + .sidebar-card {
+  margin-top: 20px;
+}
+
+.sidebar-title {
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--samb-blue);
+  margin-bottom: 14px;
+}
+
+.sidebar-links {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--samb-ink);
+  transition: background-color var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out);
+}
+
+.sidebar-link:hover,
+.sidebar-link.is-active {
+  background: var(--samb-blue);
+  color: var(--samb-white);
+  font-weight: 700;
+}
+
+/* Sample Content Notice Banner */
+.notice-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 18px;
+  border-radius: var(--radius-md);
+  background: var(--samb-blue-soft);
+  border: 1px solid #C5DDF5;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--samb-ink);
+  margin-bottom: 24px;
+}
+
+.notice-banner svg {
+  width: 18px;
+  height: 18px;
+  color: var(--samb-blue);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* Data Tables */
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--samb-border);
+  border-radius: var(--radius-md);
+}
+
+.samb-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  text-align: left;
+}
+
+.samb-table th {
+  background: var(--samb-blue-soft);
+  color: var(--samb-ink);
+  font-weight: 700;
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--samb-border);
+  white-space: nowrap;
+}
+
+.samb-table td {
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--samb-border-soft);
+  color: var(--samb-text);
+  vertical-align: top;
+}
+
+.samb-table tr:last-child td {
+  border-bottom: none;
+}
+
+.status-text {
+  font-weight: 700;
+  font-size: 12.5px;
+}
+
+.status-text--open {
+  color: #15803D;
+}
+
+.status-text--closed {
+  color: var(--samb-muted);
+}
+
+/* Info Grids & Cards */
+.info-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.info-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.inner-card {
+  background: var(--samb-white);
+  border: 1px solid var(--samb-border);
+  border-radius: var(--radius-md);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.inner-card h3 {
+  font-size: 16.5px;
+  font-weight: 700;
+  color: var(--samb-ink);
+  margin: 0;
+}
+
+.inner-card p {
+  font-size: 13.5px;
+  line-height: 1.58;
+  color: var(--samb-text);
+  margin: 0;
+}
+
+/* Filter Tabs */
+.filter-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.filter-tab {
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--samb-border);
+  background: var(--samb-white);
+  color: var(--samb-ink);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--t-fast), color var(--t-fast), border-color var(--t-fast);
+}
+
+.filter-tab.is-active,
+.filter-tab:hover {
+  background: var(--samb-blue);
+  border-color: var(--samb-blue);
+  color: var(--samb-white);
+}
+
+/* News Archive Grid */
+.news-archive-card {
+  background: var(--samb-white);
+  border: 1px solid var(--samb-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.news-archive-img {
+  height: 196px;
+  overflow: hidden;
+  background: var(--samb-blue-soft);
+}
+
+.news-archive-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.news-archive-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 10px;
+}
+
+.meta-line {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--samb-muted);
+}
+
+.news-archive-title {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--samb-ink);
+}
+
+/* Gallery Grid & Lightbox */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.gallery-item {
+  border: 1px solid var(--samb-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--samb-white);
+  cursor: pointer;
+  text-align: left;
+  padding: 0;
+  transition: transform var(--t-fast) var(--ease-out), box-shadow var(--t-fast) var(--ease-out);
+}
+
+.gallery-item:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-card);
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+}
+
+.gallery-caption {
+  padding: 14px 16px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--samb-ink);
+}
+
+.lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 19, 36, 0.88);
+  z-index: 1200;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.lightbox-backdrop.is-open {
+  display: flex;
+}
+
+.lightbox-dialog {
+  max-width: 860px;
+  width: 100%;
+  background: var(--samb-white);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.lightbox-dialog img {
+  width: 100%;
+  max-height: 70vh;
+  object-fit: contain;
+  background: #051324;
+}
+
+.lightbox-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 20px;
+}
+
+/* Forms */
+.samb-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.form-row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-field label {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--samb-ink);
+}
+
+.form-control {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid #CBD5E1;
+  background: var(--samb-white);
+  font-size: 14.5px;
+  color: var(--samb-ink);
+  transition: border-color var(--t-fast);
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--samb-blue);
+}
+
+.form-control.is-invalid {
+  border-color: #DC2626;
+}
+
+.field-error {
+  font-size: 12px;
+  color: #DC2626;
+  display: none;
+}
+
+.field-error.is-visible {
+  display: block;
+}
+
+.form-feedback {
+  display: none;
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  background: #EFF6FF;
+  border: 1px solid #BFDBFE;
+  color: var(--samb-ink);
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+.form-feedback.is-visible {
+  display: block;
+}
+
+/* Org Chart */
+.org-tree {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.org-box {
+  background: var(--samb-white);
+  border: 1.5px solid var(--samb-blue);
+  border-radius: var(--radius-md);
+  padding: 16px 24px;
+  text-align: center;
+  min-width: 220px;
+}
+
+.org-box--root {
+  background: var(--samb-navy);
+  color: var(--samb-white);
+  border-color: var(--samb-navy);
+}
+
+.org-box-role {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.org-box-sub {
+  font-size: 12px;
+  opacity: 0.78;
+  margin-top: 3px;
+}
+
+.org-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  width: 100%;
+}
+
+/* Responsive adjustments for inner pages */
+@media (max-width: 1023px) {
+  .page-layout-2col,
+  .info-grid-3,
+  .gallery-grid,
+  .org-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 767px) {
+  .page-banner {
+    padding: 68px 0 36px;
+  }
+
+  .page-main {
+    padding: 36px 0 60px;
+  }
+
+  .content-card {
+    padding: 22px 18px;
+  }
+
+  .info-grid-2,
+  .form-row-2 {
+    grid-template-columns: 1fr;
+  }
+}

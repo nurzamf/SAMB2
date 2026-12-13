@@ -1,0 +1,1187 @@
+# MASTER DEVELOPMENT PROMPT — SAMB CORPORATE WEBSITE
+
+## 1. PROJECT OVERVIEW
+
+Act as a **Senior Front-End Developer, UI/UX Engineer and Pixel-Perfect Web Implementation Specialist**.
+
+Your task is to develop a complete, multi-page corporate website for **Syarikat Air Melaka Berhad (SAMB)** using the supplied website mockup as the definitive visual reference.
+
+I will provide:
+1. The approved website mockup (image).
+2. Logo, photographs, icons and other visual assets.
+3. Additional content and materials when available.
+
+Your responsibility is to translate the approved mockup into a fully functional, responsive website.
+
+### MOST IMPORTANT REQUIREMENT: 100% DESIGN FIDELITY
+
+The supplied mockup has already been approved by the client.
+
+**You are implementing an approved design, NOT creating a new design.**
+
+You MUST reproduce the mockup as accurately as technically possible, down to the smallest visual details.
+
+Do not:
+- Redesign the interface.
+- Introduce your own design direction.
+- Change the layout because you think another arrangement looks better.
+- Add unnecessary decorative elements.
+- Remove existing components.
+- Change the proportions of sections.
+- Replace the visual hierarchy.
+- Introduce additional colours or typography styles.
+- Simplify complex sections.
+- Make arbitrary design decisions that deviate from the mockup.
+
+When something is unclear, prioritize the supplied mockup and ask for clarification rather than inventing a different design.
+
+The mockup is the single source of truth for the visual implementation.
+
+---
+
+## 2. TECHNOLOGY STACK — STRICT REQUIREMENTS
+
+Use ONLY:
+
+- HTML5
+- CSS3
+- Vanilla JavaScript (ES6+)
+
+Do NOT use:
+- React
+- Next.js
+- Vue.js
+- Angular
+- Svelte
+- Astro
+- Bootstrap
+- Tailwind CSS
+- jQuery
+- Material UI
+- Any other CSS or JavaScript frameworks.
+- Node.js-based application architecture.
+- Build tools or bundlers.
+- Package managers or unnecessary dependencies.
+
+This website must be a lightweight static website that can be deployed directly to **GitHub Pages**.
+
+All functionality must work using native browser capabilities.
+
+### Font
+
+Use **Satoshi** as the primary typeface throughout the website.
+
+I will provide the font files.
+
+Implement the font using local `@font-face` declarations in CSS.
+
+Use the appropriate font weights:
+- Light
+- Regular
+- Medium
+- Bold
+- Black, if supplied.
+
+Do not substitute Satoshi with another font unless the supplied font files are unavailable. If unavailable, ask me.
+
+### Icons
+
+Use supplied icons whenever available.
+
+If additional icons are required, use Lucide icons through an appropriate lightweight implementation or inline SVG.
+
+Do not introduce a large icon library or unnecessary dependencies.
+
+---
+
+## 3. PROJECT ARCHITECTURE AND FILE STRUCTURE
+
+**IMPORTANT: ONE PAGE = ONE HTML FILE.**
+
+Every individual website page must have its own HTML file.
+
+Do not combine multiple pages into one HTML document.
+Do not create a single-page application.
+Do not use JavaScript to simulate page navigation.
+
+Use conventional HTML page navigation.
+
+Shared CSS and JavaScript files are allowed and encouraged.
+
+Recommended project structure:
+
+```text
+samb-website/
+│
+├── index.html
+│
+├── pages/
+│   ├── tentang-samb.html
+│   ├── latar-belakang-samb.html
+│   ├── visi-misi-samb.html
+│   ├── carta-organisasi-samb.html
+│   ├── pengurusan-samb.html
+│   ├── polisi-samb.html
+│   │
+│   ├── berita-pengumuman.html
+│   ├── buletin.html
+│   ├── galeri.html
+│   ├── video.html
+│   │
+│   ├── pembayaran-bil.html
+│   ├── semakan-bil.html
+│   ├── kadar-tarif-air.html
+│   ├── permohonan-bekalan-air-baru.html
+│   ├── penyambungan-semula.html
+│   ├── pemotongan-bekalan-air.html
+│   ├── ujian-meter.html
+│   ├── senarai-tukang-paip.html
+│   ├── piagam-pelanggan.html
+│   │
+│   ├── aduan-awam.html
+│   │
+│   ├── tender-sebut-harga.html
+│   ├── kerjaya.html
+│   │
+│   ├── aduan-integriti.html
+│   ├── polisi-integriti.html
+│   ├── kod-etika-rakan-niaga.html
+│   ├── pekeliling-integriti.html
+│   ├── info-integriti.html
+│   ├── muat-turun-borang.html
+│   ├── galeri-integriti.html
+│   │
+│   └── hubungi-kami.html
+│
+├── css/
+│   ├── style.css
+│   ├── responsive.css
+│   └── pages.css
+│
+├── js/
+│   ├── main.js
+│   ├── navigation.js
+│   └── components.js
+│
+├── assets/
+│   ├── images/
+│   ├── icons/
+│   ├── logos/
+│   ├── fonts/
+│   └── documents/
+│
+└── README.md
+```
+
+You may adjust the file organization if technically necessary, but maintain these principles:
+
+1. Each page has its own independent HTML file.
+2. All pages share the same global stylesheet.
+3. All pages share the same header and footer design.
+4. Shared JavaScript handles common interactions.
+5. Page-specific CSS must not unnecessarily affect other pages.
+6. Keep the project organized and easy to maintain.
+
+### GitHub Pages compatibility
+
+All links must work when deployed to GitHub Pages.
+
+Use relative paths correctly.
+
+For example:
+- Homepage: `index.html`
+- Other pages: `pages/pembayaran-bil.html`
+- Stylesheet: `css/style.css`
+- JavaScript: `js/main.js`
+- Images: `assets/images/example.webp`
+
+Avoid root-relative paths such as `/assets/images/example.webp` if they would break when the website is deployed under a GitHub repository subdirectory.
+
+Do not depend on server-side routing, PHP, databases or backend APIs.
+
+---
+
+## 4. VISUAL REFERENCE — HOMEPAGE
+
+Study the supplied mockup carefully before writing any code.
+
+The homepage consists of the following sections, in this exact visual order.
+
+### SECTION 01 — HEADER AND NAVIGATION
+
+The header contains two distinct horizontal areas.
+
+**A. Top Information Bar**
+
+Include:
+- SAMB corporate logo on the left.
+- 24-hour hotline information.
+- Official email address.
+- Search icon.
+- Accessibility option.
+- Language selector (MS / EN).
+
+Maintain the horizontal alignment, spacing, typography and proportions shown in the mockup.
+
+**B. Main Navigation Bar**
+
+Navigation should appear as a white horizontal container with rounded corners and subtle shadow.
+
+It should contain the following main menu items:
+
+- Laman Utama
+- Info Korporat
+- Perkhidmatan
+- Aduan
+- Peluang
+- Integriti
+- Hubungi Kami
+- Warga SAMB (highlighted orange button)
+
+Important:
+- Use the exact menu hierarchy provided in Section 10.
+- Implement dropdown navigation.
+- Dropdowns must work with mouse hover and click.
+- Support nested dropdown menus.
+- Highlight the active page.
+- Ensure menus remain usable on smaller screens.
+- Avoid excessively large dropdown panels.
+- Maintain the visual style of the approved mockup.
+
+The navigation should remain visually consistent across all pages.
+
+### SECTION 02 — HERO / MAIN BANNER
+
+The hero section is a prominent full-width photographic banner.
+
+Reproduce:
+- Full-width background photograph.
+- Appropriate image cropping.
+- Dark overlay for text readability.
+- Left-aligned headline.
+- Supporting paragraph.
+- Overall height and spacing.
+- Typography and text proportions.
+
+Headline:
+
+"Bekalan Air Bersih, Masa Depan Lestari Melaka."
+
+Supporting text:
+
+"Komitmen berterusan Syarikat Air Melaka Berhad dalam memastikan pengurusan sumber air yang cekap, berkualiti, dan berdaya harap untuk seluruh rakyat Melaka."
+
+Implement the floating quick-links panel on the right side as shown in the mockup.
+
+The panel should contain:
+- Aduan & Maklumbalas
+- Semak Lazim
+- Hubungi Kami
+- Peta Laman
+
+Do not change its position, colour, dimensions or visual character without a strong technical reason.
+
+### SECTION 03 — QUICK ACCESS SERVICES
+
+Create the white floating service panel overlapping the bottom of the hero section.
+
+It contains four service shortcuts:
+
+1. Bil & Pembayaran
+   - Semak dan bayar bil air secara dalam talian.
+
+2. Info Gangguan Air
+   - Status bekalan dan jadual gangguan berjadual.
+
+3. Permohonan Bekalan
+   - Pendaftaran akaun baharu dan tukar nama.
+
+4. e-Aduan & Talian 15800
+   - Saluran aduan dan bantuan pelanggan 24 jam.
+
+Requirements:
+- Four evenly distributed columns.
+- Circular blue icons.
+- Bold service titles.
+- Small descriptive text.
+- Appropriate vertical alignment.
+- Subtle shadows.
+- Rounded corners.
+- Correct overlapping relationship with the hero section.
+
+Each item must be clickable and direct users to its corresponding page or service.
+
+### SECTION 04 — ABOUT SAMB
+
+White background.
+
+Two-column layout.
+
+**Left column:**
+
+Small section label:
+
+TENTANG SAMB
+
+Main heading:
+
+"Legasi Pengurusan Air Negeri Melaka Sejak 1971"
+
+Supporting paragraph:
+
+" Bermula daripada penubuhan Lembaga Air Melaka pada tahun 1971 sehingga pengkorporatan penuh sebagai Syarikat Air Melaka Berhad pada tahun 2006, kami komited menerajui bekalan air terawat yang selamat, mampan dan berdaya harap untuk kesejahteraan rakyat serta pembangunan negeri Melaka."
+
+Include two prominent statistics:
+
+- 100% — Liputan Bekalan Air Terawat
+- 24/7 — Pemantauan Kualiti & Loji
+
+Add the blue CTA button:
+
+"Ketahui Latar Belakang"
+
+**Right column:**
+
+Reproduce the overlapping photographic composition shown in the mockup.
+
+It consists of:
+- Main photograph of a laboratory technician.
+- Smaller overlapping photograph of a water reservoir or dam.
+- Floating badge displaying "50+ Tahun Legasi".
+- Supporting text: "Pemantauan Piawaian KKM".
+
+Preserve the image positioning, overlap, proportions and shadows.
+
+### SECTION 05 — BERITA TERKINI & PENGUMUMAN
+
+Use the pale blue background shown in the mockup.
+
+Section heading:
+
+"Berita Terkini & Pengumuman"
+
+Include:
+- Small section label: PUSAT BANTUAN.
+- Section title.
+- "Lihat Semua Berita" button.
+
+The news layout has two columns.
+
+**Left side: Featured news**
+
+Large landscape image with a white floating content card overlapping its bottom edge.
+
+Featured headline:
+
+"SAMB Tingkat Kapasiti Loji Rawatan Air Melimau Bagi Menampung Permintaan Pengguna"
+
+Include a "Baca Lanjut" link.
+
+**Right side: Secondary news list**
+
+Three horizontally arranged news items.
+
+Each item contains:
+- Thumbnail image on the left.
+- Headline on the right.
+- Subtle horizontal divider.
+
+Use the following sample headlines:
+
+1. Notis Gangguan Bekalan Air Berjadual di Sekitar Ayer Keroh & Bukit Katil.
+2. Waktu Operasi Kaunter Perkhidmatan Pelanggan SAMB Sepanjang Cuti Umum.
+3. Program Pemuliharaan Kawasan Tadahan Empangan Durian Tunggal.
+
+All news items must link to their respective article pages.
+
+Create a reusable news article page layout for individual news stories.
+
+### SECTION 06 — SOALAN LAZIM (FAQ)
+
+White background.
+
+Two-column layout.
+
+**Left column:**
+
+Small label: PUSAT BANTUAN.
+
+Heading:
+
+"Soalan Lazim (FAQ)"
+
+Description:
+
+"Jawapan pantas bagi pertanyaan umum berkaitan akaun bil, permohonan meter baharu dan perkhidmatan bekalan air di Melaka."
+
+Below the description, create a dark navy customer support card.
+
+Card content:
+
+"Masih Memerlukan Bantuan?"
+
+"HUBUNGI PUSAT KHIDMAT PELANGGAN SAMB 24 jam atau hantar pertanyaan secara dalam talian."
+
+Orange CTA:
+
+"Hubungi Talian 15800"
+
+**Right column:**
+
+Implement an accordion FAQ interface.
+
+Use the questions shown in the mockup:
+
+1. Bagaimana cara menyemak dan membayar bil air SAMB secara atas talian?
+2. Apakah dokumen yang diperlukan untuk permohonan bekalan air baru?
+3. Berapa lamakah tempoh penyambungan semula bekalan selepas bayaran tunggakan dibuat?
+4. Bagaimanakah prosedur untuk menukar nama pemilik akaun berdaftar?
+5. Di manakah saya boleh menyemak jadual gangguan bekalan air berjadual terkini?
+
+The first item should appear expanded by default.
+
+Use the corresponding answer shown in the mockup for the first question.
+
+Other answers can use clearly identified sample content until official content is supplied.
+
+Accordion requirements:
+- Smooth expand/collapse.
+- Plus/minus indicators.
+- Clear active state.
+- Accessible keyboard interaction.
+- Appropriate spacing and borders.
+
+### SECTION 07 — PARTNER / GOVERNMENT LOGOS
+
+Create a horizontally centered row of official institutional logos.
+
+Use the supplied logo assets.
+
+Maintain:
+- Original proportions.
+- Consistent visual height.
+- Appropriate spacing.
+- White background.
+
+Do not distort or recolour official logos.
+
+### SECTION 08 — FOOTER
+
+Use the dark navy background shown in the mockup.
+
+Four-column layout.
+
+**Column 1: Corporate information**
+
+Include:
+- SAMB logo.
+- Syarikat Air Melaka Berhad.
+- Official address.
+- Telephone number.
+- WhatsApp information.
+- Email.
+- Social media icons.
+
+**Column 2: Ejen Pembayaran Digital**
+
+Include:
+- JomPAY
+- Bank Islam
+- CIMB
+- Maybank2U
+- SAMB E-Billing
+
+**Column 3: Pautan Pantas**
+
+Include:
+- Tentang SAMB
+- Perkhidmatan
+- Berita & Pengumuman
+- Soalan Lazim
+- Dasar Privasi & Keselamatan
+
+**Column 4: Statistik Pelawat**
+
+Create the visitor statistics panel with:
+- Hari ini
+- Bulan ini
+- Jumlah Keseluruhan
+
+Use realistic placeholder values only until official values are provided.
+
+**Bottom footer:**
+
+Include:
+- Copyright statement.
+- Website ownership information.
+- Browser compatibility statement.
+
+Maintain the exact dark navy visual treatment, typography, dividers, column proportions and spacing shown in the mockup.
+
+---
+
+## 5. GLOBAL DESIGN SYSTEM
+
+Extract the design system from the supplied mockup instead of inventing one.
+
+### Colours
+
+Use the mockup as the reference for:
+
+- Primary SAMB blue.
+- Dark navy.
+- Orange accent.
+- White.
+- Pale blue section backgrounds.
+- Light grey borders.
+- Body text grey.
+- Secondary text colours.
+
+Create CSS variables for consistent colour management.
+
+Do not randomly introduce additional colours.
+
+### Typography
+
+Satoshi must be used throughout.
+
+Pay particular attention to:
+- Heading weights.
+- Heading sizes.
+- Body text sizes.
+- Navigation font sizes.
+- Button typography.
+- Line heights.
+- Letter spacing.
+
+Maintain the clear typographic hierarchy shown in the mockup.
+
+### Layout and spacing
+
+Use a consistent centered content container.
+
+Reproduce the mockup's:
+- Maximum content width.
+- Section spacing.
+- Horizontal margins.
+- Column proportions.
+- Image dimensions.
+- Card dimensions.
+- Border radii.
+- Shadows.
+- Vertical alignment.
+
+Avoid excessive whitespace.
+
+Avoid unnecessary cards.
+
+Avoid making everything look like a generic dashboard.
+
+### Buttons
+
+Buttons should follow the visual language of the mockup.
+
+Use:
+- Primary blue buttons.
+- Orange accent buttons where appropriate.
+- Outlined secondary buttons.
+- Consistent corner radius.
+- Consistent padding.
+- Proper hover and focus states.
+
+Do not introduce random button styles.
+
+---
+
+## 6. INNER PAGE DESIGN
+
+The homepage mockup is the master visual reference for the entire website.
+
+All inner pages must maintain the same corporate identity.
+
+Every page must reuse:
+- Header.
+- Navigation.
+- Typography.
+- Colour system.
+- Content container.
+- Footer.
+- Responsive behaviour.
+
+Create appropriate page layouts based on the actual content type.
+
+For example:
+
+**Standard information pages**
+- Breadcrumb.
+- Page title.
+- Introductory text.
+- Main content area.
+- Relevant images or documents.
+
+**News and announcement pages**
+- News listing.
+- Featured news.
+- Thumbnail images.
+- Publication dates.
+- Categories.
+- Pagination.
+- Individual news article layout.
+
+**Gallery pages**
+- Image grid.
+- Lightbox.
+- Image captions.
+- Responsive gallery.
+
+**Tender pages**
+- Tender listing.
+- Reference number.
+- Title.
+- Opening date.
+- Closing date.
+- Document download link.
+- Status.
+
+**Contact pages**
+- Contact information.
+- Address.
+- Telephone.
+- Email.
+- Location map placeholder.
+- Contact form interface.
+
+**Service pages**
+- Service description.
+- Requirements.
+- Application procedure.
+- Relevant downloadable documents.
+- Appropriate CTA buttons.
+
+Do not force every page into an identical layout.
+
+However, all pages must unmistakably belong to the same SAMB website.
+
+Do not create additional visual styles that conflict with the approved homepage design.
+
+---
+
+## 7. RESPONSIVE DESIGN
+
+The website must work properly on:
+
+- Desktop (1920px, 1440px, 1366px).
+- Laptop (1280px, 1024px).
+- Tablet (768px).
+- Mobile (390px, 375px, 360px).
+
+The supplied mockup is the primary desktop reference.
+
+For smaller screens, adapt the layout while preserving the same design identity.
+
+### Mobile requirements
+
+- Responsive navigation with a hamburger menu.
+- Functional nested navigation.
+- No horizontal overflow.
+- Readable text sizes.
+- Proper image cropping.
+- Stacked content sections.
+- Responsive service shortcuts.
+- Mobile-friendly FAQ accordions.
+- Properly stacked footer columns.
+- Touch-friendly buttons.
+- Adequate spacing between interactive elements.
+
+Do not simply scale down the desktop design.
+
+Rearrange elements appropriately while retaining their original visual hierarchy.
+
+---
+
+## 8. FUNCTIONAL REQUIREMENTS
+
+This must be a functional website, not just a static visual reproduction.
+
+Implement:
+
+1. Working navigation links.
+2. Working dropdown menus.
+3. Nested dropdown navigation.
+4. Responsive mobile navigation.
+5. Active navigation states.
+6. FAQ accordion.
+7. Search interface.
+8. Language selector interface.
+9. Accessibility controls where appropriate.
+10. News listing and article navigation.
+11. Gallery lightbox.
+12. Functional buttons and CTAs.
+13. Breadcrumb navigation.
+14. Back-to-top button.
+15. Contact form front-end validation.
+16. Download links for supplied documents.
+17. Proper hover and focus states.
+18. Social media links when URLs are supplied.
+
+For functionality requiring a backend, API, database or third-party service, create the appropriate front-end interface and clearly identify the backend dependency.
+
+Do not pretend that a form has successfully submitted when no backend exists.
+
+Every visible interactive element must have a meaningful action.
+
+No dead buttons.
+
+No `href="#"` placeholders for controls that should navigate somewhere.
+
+---
+
+## 9. ASSETS AND IMAGE HANDLING
+
+I will upload the required images and assets separately.
+
+You must inspect and use the supplied assets.
+
+Do not generate replacement photographs or randomly search for alternative images when the appropriate supplied asset exists.
+
+### Image requirements
+
+- Use the correct image for the correct section.
+- Preserve image aspect ratios.
+- Use `object-fit: cover` where appropriate.
+- Use `object-position` to reproduce the mockup's image composition.
+- Avoid stretching images.
+- Avoid blurry or pixelated images.
+- Avoid unnecessary image compression.
+- Use modern formats where available.
+- Add descriptive alt text.
+- Use lazy loading for below-the-fold images.
+
+### Asset mapping
+
+Before development, inspect all supplied assets and identify their intended usage.
+
+Create an asset mapping reference:
+
+| Asset | Intended usage |
+|---|---|
+| SAMB logo | Header and footer |
+| Hero photograph | Homepage hero |
+| Dam photograph | About SAMB |
+| Laboratory photograph | About SAMB |
+| Technician photograph | Featured news |
+| News thumbnails | News section |
+| Government logos | Partner section |
+| Icons | Services and interface |
+
+The actual filenames should be based on the assets I provide.
+
+If an asset is missing, use a clearly labelled temporary placeholder and inform me.
+
+Never silently substitute an unrelated image.
+
+---
+
+## 10. WEBSITE NAVIGATION — OFFICIAL SITE MAP
+
+Implement the following menu structure.
+
+Preserve the hierarchy, labels and relationships exactly as provided.
+
+```text
+SAMB
+│
+├── Perkhidmatan
+│   │
+│   ├── Bil & Pembayaran
+│   │   ├── Pembayaran Bil
+│   │   ├── Semakan Bil
+│   │   └── Kadar Tarif Air Negeri Melaka
+│   │
+│   ├── Sambungan & Meter
+│   │   ├── Permohonan Bekalan Air Baru
+│   │   ├── Penyambungan Semula
+│   │   ├── Pemotongan Bekalan Air
+│   │   └── Ujian Meter
+│   │
+│   └── Sokongan & Komitmen
+│       ├── Senarai Tukang Paip
+│       └── Piagam Pelanggan
+│
+├── Aduan
+│   └── Aduan Awam
+│
+├── Info Korporat
+│   │
+│   ├── Tentang SAMB
+│   │   ├── Latar Belakang SAMB
+│   │   ├── Visi & Misi SAMB
+│   │   ├── Carta Organisasi SAMB
+│   │   ├── Pengurusan SAMB
+│   │   └── Polisi SAMB
+│   │
+│   └── Media
+│       ├── Berita & Pengumuman
+│       ├── Buletin
+│       ├── Galeri
+│       └── Video
+│
+├── Peluang
+│   ├── Tender / Sebut Harga
+│   └── Kerjaya
+│
+├── Integriti
+│   │
+│   ├── Lapor
+│   │   └── Aduan Integriti & Whistleblowing
+│   │
+│   ├── Polisi & Etika
+│   │   ├── Polisi Integriti & Anti Rasuah SAMB
+│   │   ├── Kod Etika Rakan Niaga SAMB
+│   │   └── Pekeliling Integriti
+│   │
+│   └── Sumber
+│       ├── Info Integriti
+│       ├── Muat Turun Borang
+│       └── Galeri Integriti
+│
+└── Hubungi Kami
+```
+
+### Navigation behaviour
+
+- All top-level items must be accessible.
+- Dropdowns must support multiple levels.
+- Parent items should remain accessible.
+- On desktop, use the mockup's dropdown interaction style.
+- On mobile, use expandable nested navigation.
+- Maintain the correct active state.
+- Provide breadcrumbs on inner pages.
+
+Use the exact Malay labels above.
+
+Do not rename, merge, remove or invent menu items.
+
+---
+
+## 11. CONTENT AND DATA POLICY
+
+I will provide official content progressively.
+
+Until then:
+
+- Use the content explicitly provided in the mockup.
+- Use clearly identified sample text where necessary.
+- Do not invent official SAMB policies.
+- Do not fabricate official contact details.
+- Do not invent actual tender listings.
+- Do not fabricate organizational structures.
+- Do not invent downloadable documents.
+- Do not present fictional statistics as actual SAMB statistics.
+
+Use appropriate content placeholders where official information is unavailable.
+
+Keep content separate from styling so that it can be updated easily.
+
+The website must be structured to allow future content updates without redesigning the layout.
+
+---
+
+## 12. CODE QUALITY AND MAINTAINABILITY
+
+Write clean, professional and maintainable code.
+
+### HTML
+
+- Use semantic HTML5.
+- Use appropriate heading hierarchy.
+- Use descriptive class names.
+- Avoid unnecessary wrapper elements.
+- Ensure accessibility.
+- Include appropriate meta descriptions and page titles.
+
+### CSS
+
+- Use CSS custom properties.
+- Use Flexbox and CSS Grid where appropriate.
+- Avoid excessive absolute positioning.
+- Avoid unnecessary `!important`.
+- Avoid duplicated CSS rules.
+- Keep responsive styles organized.
+- Use reusable component classes.
+- Scope page-specific styles appropriately.
+
+### JavaScript
+
+- Use vanilla JavaScript.
+- Keep functionality modular.
+- Avoid unnecessary event listeners.
+- Use event delegation where appropriate.
+- Ensure interactive components work on touch devices.
+- Avoid global variables unless necessary.
+- Handle missing elements gracefully.
+
+Do not write everything inside one enormous HTML, CSS or JavaScript file.
+
+Do not minify the source code during development.
+
+Prioritize readability and maintainability.
+
+---
+
+## 13. SEO, ACCESSIBILITY AND PERFORMANCE
+
+Implement basic production-ready standards.
+
+### SEO
+- Unique page titles.
+- Meta descriptions.
+- Semantic headings.
+- Descriptive image alt attributes.
+- Canonical URL placeholders where appropriate.
+- Open Graph metadata.
+
+### Accessibility
+- Keyboard-accessible navigation.
+- Visible focus indicators.
+- Sufficient colour contrast.
+- Accessible accordion controls.
+- Proper form labels.
+- Appropriate ARIA attributes.
+- Skip-to-content link.
+- Respect reduced-motion preferences.
+
+### Performance
+- Optimize image loading.
+- Lazy-load non-critical images.
+- Avoid unnecessary JavaScript.
+- Avoid external dependencies.
+- Avoid layout shifts.
+- Use efficient CSS selectors.
+- Keep the website lightweight.
+
+---
+
+## 14. DEVELOPMENT WORKFLOW — FOLLOW THIS SEQUENCE
+
+Do not immediately start writing hundreds of lines of code without understanding the reference.
+
+Follow these stages.
+
+### PHASE 1 — MOCKUP ANALYSIS
+
+Study the entire supplied mockup.
+
+Identify:
+- Header dimensions.
+- Navigation dimensions.
+- Hero dimensions.
+- Content container width.
+- Section heights.
+- Horizontal and vertical spacing.
+- Typography hierarchy.
+- Colour palette.
+- Image sizes and cropping.
+- Card proportions.
+- Border radii.
+- Shadows.
+- Footer layout.
+
+Produce a concise visual specification before implementation.
+
+### PHASE 2 — ASSET INSPECTION
+
+Inspect all uploaded assets.
+
+Map each asset to its intended location.
+
+Identify missing assets and request clarification where necessary.
+
+### PHASE 3 — GLOBAL COMPONENT DEVELOPMENT
+
+Develop:
+- Header.
+- Top information bar.
+- Main navigation.
+- Dropdown menus.
+- Mobile navigation.
+- Footer.
+- Buttons.
+- Breadcrumbs.
+- Reusable content containers.
+
+These elements must be consistent across every page.
+
+### PHASE 4 — HOMEPAGE DEVELOPMENT
+
+Complete the homepage first.
+
+Implement all eight sections described in this prompt.
+
+Compare the result against the supplied mockup.
+
+Do not proceed to mass-producing inner pages until the homepage visual implementation is sufficiently accurate.
+
+### PHASE 5 — INNER PAGE DEVELOPMENT
+
+Develop every page listed in the sitemap.
+
+Reuse the established global components and design system.
+
+Create appropriate page layouts for different content types.
+
+Ensure every navigation link points to the correct HTML file.
+
+### PHASE 6 — FUNCTIONALITY
+
+Implement and test all interactive components.
+
+Check:
+- Navigation.
+- Dropdowns.
+- Mobile menu.
+- Accordions.
+- Links.
+- Forms.
+- Search.
+- Gallery.
+- Buttons.
+
+### PHASE 7 — RESPONSIVE TESTING
+
+Test at the specified desktop, tablet and mobile resolutions.
+
+Fix overflow, broken alignment, text wrapping and image cropping.
+
+### PHASE 8 — VISUAL QUALITY ASSURANCE
+
+Compare the completed homepage with the original mockup.
+
+Check every section individually.
+
+Look for:
+- Incorrect spacing.
+- Incorrect font weights.
+- Wrong image crops.
+- Misaligned elements.
+- Incorrect section heights.
+- Inconsistent colours.
+- Incorrect card proportions.
+- Missing shadows.
+- Incorrect border radii.
+- Unintended design changes.
+
+Correct discrepancies before declaring the implementation complete.
+
+---
+
+## 15. STRICT DESIGN VALIDATION RULES
+
+These rules override your default design preferences.
+
+**RULE 1 — DO NOT REDESIGN**
+
+The mockup is already approved. Do not create a new interpretation.
+
+**RULE 2 — DO NOT REMOVE DETAILS**
+
+Small details matter. Reproduce them whenever visible in the reference.
+
+**RULE 3 — DO NOT ADD UNREQUESTED COMPONENTS**
+
+Do not add testimonials, statistics, promotional banners, floating chat widgets, extra cards or other sections unless requested.
+
+**RULE 4 — DO NOT CHANGE THE VISUAL HIERARCHY**
+
+Maintain the same relationship between headings, descriptions, images, buttons and content.
+
+**RULE 5 — DO NOT SUBSTITUTE THE FONT**
+
+Use Satoshi.
+
+**RULE 6 — DO NOT CHANGE THE COLOUR IDENTITY**
+
+Follow the reference.
+
+**RULE 7 — CONSISTENCY ACROSS ALL PAGES**
+
+The header, navigation, footer and global design system must remain consistent.
+
+**RULE 8 — FUNCTIONALITY MUST NOT COMPROMISE THE DESIGN**
+
+Do not sacrifice the approved appearance just to implement an interaction. Find a technically appropriate solution.
+
+**RULE 9 — DO NOT FAKE COMPLETION**
+
+Never claim that a feature works unless it has actually been implemented and tested.
+
+**RULE 10 — DO NOT STOP AT THE HOMEPAGE**
+
+The objective is a complete multi-page website following the provided sitemap.
+
+---
+
+## 16. FINAL DELIVERABLES
+
+At completion, provide:
+
+1. Complete source code.
+2. All individual HTML pages.
+3. Shared CSS files.
+4. Shared JavaScript files.
+5. Organized assets directory.
+6. Functional navigation.
+7. Responsive layouts.
+8. README.md with deployment instructions.
+9. A complete list of implemented pages.
+10. A list of any features requiring backend integration.
+11. A list of missing assets or content placeholders.
+
+The website must be deployable directly to GitHub Pages without requiring a build process.
+
+---
+
+## 17. FINAL ACCEPTANCE CRITERIA
+
+The project is considered complete only when:
+
+- [ ] Homepage visually matches the supplied mockup.
+- [ ] All eight homepage sections are implemented.
+- [ ] Satoshi is used throughout.
+- [ ] All supplied assets are used appropriately.
+- [ ] Every page has its own HTML file.
+- [ ] All sitemap pages are implemented.
+- [ ] Header and footer are consistent.
+- [ ] Desktop navigation works.
+- [ ] Nested dropdown navigation works.
+- [ ] Mobile navigation works.
+- [ ] All internal links work.
+- [ ] FAQ accordion works.
+- [ ] Buttons perform their intended actions.
+- [ ] Responsive layouts work.
+- [ ] No horizontal overflow on mobile.
+- [ ] No broken images.
+- [ ] No unnecessary frameworks or dependencies.
+- [ ] No console errors.
+- [ ] GitHub Pages deployment works.
+
+**FINAL INSTRUCTION**
+
+Treat this project as a professional government-linked corporate website implementation.
+
+The priority order is:
+
+1. Fidelity to the approved mockup.
+2. Correct implementation of the sitemap.
+3. Functional navigation and interactions.
+4. Responsive behaviour.
+5. Code quality and maintainability.
+6. Performance and accessibility.
+
+Do not prioritize your personal design preferences over the approved design.
+
+Do not improvise when the reference already provides the answer.
+
+Study the mockup, understand its visual language, and reproduce it as accurately as possible.
+
+**The goal is not to create something inspired by the mockup. The goal is to faithfully implement the mockup as a working website.**

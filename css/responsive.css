@@ -1,0 +1,240 @@
+/* ==========================================================================
+   SAMB Corporate Website — Responsive Breakpoints
+   Covers: 1440px, 1280px, 1024px, 768px, 390px, 375px, 360px
+   ========================================================================== */
+
+@media (max-width: 1140px) {
+  .nav-link {
+    padding: 14px 12px;
+    font-size: 13px;
+  }
+
+  .top-contact-group {
+    gap: 18px;
+  }
+
+  .about-grid {
+    gap: 36px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .top-info-bar {
+    padding: 14px 0 38px;
+  }
+
+  .top-contact-group {
+    display: none;
+  }
+
+  .top-utilities {
+    border-left: none;
+    padding-left: 0;
+  }
+
+  .nav-menu {
+    display: none;
+  }
+
+  .mobile-menu-toggle {
+    display: inline-flex;
+  }
+
+  .main-nav-box {
+    min-height: 48px;
+    padding: 6px 10px;
+    align-items: center;
+  }
+
+  .hero-section {
+    min-height: 490px;
+    padding: 84px 0 96px;
+  }
+
+  .hero-quick-panel {
+    display: none;
+  }
+
+  .quick-services-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .about-grid,
+  .news-grid,
+  .faq-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .about-collage {
+    max-width: 540px;
+    margin: 0 auto;
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 32px;
+  }
+}
+
+@media (max-width: 767px) {
+  .container {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .brand-logo img {
+    height: 38px;
+  }
+
+  .top-info-bar {
+    padding: 12px 0 34px;
+  }
+
+  .nav-cta-btn {
+    padding: 8px 14px;
+    font-size: 12.5px;
+  }
+
+  .hero-section {
+    min-height: 420px;
+    padding: 64px 0 88px;
+  }
+
+  .hero-overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(6, 20, 38, 0.72) 0%,
+      rgba(6, 20, 38, 0.84) 100%
+    );
+  }
+
+  .hero-title {
+    font-size: 2rem;
+  }
+
+  .hero-subtitle {
+    font-size: 15px;
+  }
+
+  .quick-services-section {
+    margin-top: -42px;
+  }
+
+  .quick-services-card {
+    padding: 20px;
+  }
+
+  .quick-services-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .about-section,
+  .news-section,
+  .faq-section {
+    padding: 58px 0;
+  }
+
+  .about-stats {
+    gap: 24px;
+  }
+
+  .about-stat-item + .about-stat-item {
+    padding-left: 24px;
+  }
+
+  .about-stat-value {
+    font-size: 28px;
+  }
+
+  .about-collage {
+    padding: 18px 0 24px 28px;
+  }
+
+  .about-photo-main {
+    height: 290px;
+  }
+
+  .about-photo-dam {
+    width: 146px;
+    height: 116px;
+  }
+
+  .about-legacy-badge {
+    padding: 11px 14px;
+    gap: 10px;
+  }
+
+  .news-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .news-featured-media {
+    height: 240px;
+  }
+
+  .news-featured-card {
+    margin: -42px 12px 0;
+    padding: 18px 20px;
+  }
+
+  .news-list-item {
+    gap: 14px;
+  }
+
+  .news-thumb {
+    width: 118px;
+    height: 82px;
+  }
+
+  .news-list-title {
+    font-size: 14px;
+  }
+
+  .partners-row {
+    gap: 28px;
+  }
+
+  .partner-logo {
+    height: 58px;
+  }
+
+  .partner-logo--wide {
+    height: 46px;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .footer-browser-note {
+    text-align: left;
+  }
+
+  .a11y-options {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 380px) {
+  .about-stats {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .about-stat-item + .about-stat-item {
+    padding-left: 0;
+    border-left: none;
+    padding-top: 14px;
+    border-top: 1px solid var(--samb-border);
+  }
+}

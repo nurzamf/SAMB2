@@ -1,0 +1,6 @@
+{
+  "name": "SAMB — Syarikat Air Melaka Berhad",
+  "description": "Portal Rasmi Syarikat Air Melaka Berhad (SAMB) — Bekalan Air Bersih, Masa Depan Lestari Melaka.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
