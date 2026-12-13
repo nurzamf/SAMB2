@@ -283,7 +283,7 @@
       'about_kicker': 'ABOUT SAMB',
       'about_heading': 'Melaka Water Management Legacy Since 1971',
       'about_cta': 'Explore Background',
-      'news_kicker': 'HELP CENTRE',
+      'news_kicker': 'MEDIA & ANNOUNCEMENTS',
       'news_heading': 'Latest News & Announcements',
       'news_all': 'View All News',
       'faq_kicker': 'HELP CENTRE',
